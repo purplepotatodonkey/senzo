@@ -1,6 +1,6 @@
 # Senzo
 
-Senzo is a Python library for generating typed API clients from OpenAPI 3.x specifications. Unlike other client generators, Senzo is designed to support a number of HTTP clients (aiohttp, httpx, requests) for synchronous/async clients as well as several dataclass-like libraries such as Pydantic and msgspec.
+Senzo is a Python library for generating typed API clients from OpenAPI 3.0.x specifications. Unlike other client generators, Senzo is designed to support a number of HTTP clients (aiohttp, httpx, requests) for synchronous/async clients as well as several dataclass-like libraries such as Pydantic and msgspec.
 
 **Note:** Senzo is still in development and is not yet ready for production use.
 

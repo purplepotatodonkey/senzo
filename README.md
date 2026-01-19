@@ -4,11 +4,21 @@ Senzo is a Python library for generating typed API clients from OpenAPI 3.x spec
 
 **Note:** Senzo is still in development and is not yet ready for production use.
 
+## Installation
+
+```bash
+uv add senzo
+```
+
 ## Using Senzo
 
 Senzo is designed to be used programmatically through the Python package as opposed to a CLI tool. One can write a simple Python script in order to generate your client package. For example, if you wanted to build an API client that utilized Pydantic models for serialization and httpx for HTTP requests, you could do the following:
 
 ```python
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["senzo", "pydantic", "httpx"]
+# ///
 import json
 import senzo
 
@@ -27,9 +37,19 @@ tree = senzo.generate_tree(
 senzo.write_package(tree, output_dir="./my_api")
 ```
 
+Run the script with:
+
+```bash
+uv run generate_client.py
+```
+
 Senzo is designed to make it easy to generate synchronous and asynchronous clients for your API. For example, if you wanted to generate a synchronous client in addition to the asynchronous client, you could do the following:
 
 ```python
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["senzo", "pydantic", "httpx"]
+# ///
 import json
 import senzo
 

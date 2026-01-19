@@ -164,8 +164,12 @@ class Generator:
         deprecated = operation.get("deprecated", False)
 
         parameters = self._convert_parameters(operation.get("parameters", []))
-        request_body = self._convert_request_body(operation_id, operation.get("requestBody"))
-        responses = self._convert_responses(operation_id, operation.get("responses", {}))
+        request_body = self._convert_request_body(
+            operation_id, operation.get("requestBody")
+        )
+        responses = self._convert_responses(
+            operation_id, operation.get("responses", {})
+        )
 
         pagination = self._extract_pagination_info(
             operation_id, operation, parameters, responses
@@ -1127,7 +1131,9 @@ class SyncPaginator(Generic[_T]):
                         cst.Arg(
                             value=cst.Attribute(
                                 value=cst.Name("page"),
-                                attr=cst.Name(to_snake_case(pagination.next_token_field)),
+                                attr=cst.Name(
+                                    to_snake_case(pagination.next_token_field)
+                                ),
                             )
                         ),
                         cst.Arg(value=cst.SimpleString(f'"{pagination.token_param}"')),
